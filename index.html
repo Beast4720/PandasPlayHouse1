@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💘</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff4d6d, #ffb3c6);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+/* Countdown */
+#countdownScreen {
+    position: absolute;
+    font-size: 4rem;
+    font-weight: bold;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: float 8s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+/* Main container */
+.container {
+    display: none;
+    z-index: 10;
+    max-width: 380px;
+    width: 100%;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.1rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px #ff1f4a;
+}
+
+/* Cat image */
+.cat {
+    width: 200px;
+    max-width: 80%;
+    border-radius: 20px;
+    margin: 15px auto 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: wiggle 1.5s infinite ease-in-out;
+}
+
+@keyframes wiggle {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Judge messages & SANDA */
+.judge {
+    font-size: 1rem;
+    opacity: 0;
+    margin-bottom: 10px;
+}
+
+.sanda {
+    font-size: 1.2rem;
+    color: yellow;
+    font-weight: bold;
+    opacity: 0;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    position: relative;
+    height: 120px;
+}
+
+button {
+    font-size: 1.2rem;
+    padding: 14px 26px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#yes {
+    background: #00e676;
+    color: #003d1f;
+    font-weight: bold;
+}
+
+#no {
+    background: #ff1744;
+    color: white;
+    pointer-events: none; /* Not clickable */
+    position: absolute;
+    right: 0;
+}
+
+/* Result */
+.result {
+    display: none;
+    font-size: 2rem;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* Party shake */
+@keyframes partyShake {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(5px, -5px); }
+    50% { transform: translate(-5px, 5px); }
+    75% { transform: translate(5px, 5px); }
+    100% { transform: translate(0, 0); }
+}
+
+.party {
+    animation: partyShake 0.5s ease-in-out 4;
+}
+</style>
+</head>
+<body>
+
+<!-- Countdown -->
+<div id="countdownScreen">3</div>
+
+<!-- Main content -->
+<div class="container">
+    <h1>Happy, will you be my Valentine? 💕</h1>
+
+    <img src="https://placekitten.com/400/400" class="cat">
+
+    <div class="judge" id="judgeText"></div>
+    <div class="sanda" id="sandaText">SANDA!!!</div>
+
+    <div class="buttons">
+        <button id="yes">YES 💖</button>
+        <button id="no">NO 💔</button>
+    </div>
+
+    <div class="result" id="result">
+        I knew you'd agree 💘<br>
+        Meet me on Saturday 🥳💃🎁
+    </div>
+</div>
+
+<script>
+/* Countdown */
+const countdownScreen = document.getElementById("countdownScreen");
+const container = document.querySelector(".container");
+let count = 3;
+
+const countdown = setInterval(() => {
+    count--;
+    if (count > 0) {
+        countdownScreen.textContent = count;
+    } else {
+        countdownScreen.textContent = "💘";
+        clearInterval(countdown);
+        setTimeout(() => {
+            countdownScreen.style.display = "none";
+            container.style.display = "block";
+        }, 1000);
+    }
+}, 1000);
+
+/* Floating hearts */
+for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(heart);
+}
+
+/* NO button chase */
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const judgeText = document.getElementById("judgeText");
+const sandaText = document.getElementById("sandaText");
+
+const judgeMessages = [
+    "😼 really?",
+    "you sure about that?",
+    "bold of you.",
+    "try again.",
+    "the audacity.",
+    "incorrect answer."
+];
+
+function moveNo() {
+    // Show judge text
+    judgeText.style.opacity = 1;
+    judgeText.innerHTML =
+        judgeMessages[Math.floor(Math.random() * judgeMessages.length)];
+
+    // Show SANDA text
+    sandaText.style.opacity = 1;
+
+    // Make YES grow slightly
+    let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (currentSize + 2) + "px";
+
+    // Move NO button randomly
+    const x = Math.random() * 60;
+    const y = Math.random() * 40 + 30;
+    noBtn.style.left = x + "vw";
+    noBtn.style.top = y + "vh";
+}
+
+document.addEventListener("mousemove", moveNo);
+document.addEventListener("touchstart", moveNo);
+
+/* YES button click */
+yesBtn.addEventListener("click", () => {
+    document.querySelector(".buttons").style.display = "none";
+    document.querySelector("h1").style.display = "none";
+    document.querySelector(".cat").style.display = "none";
+    judgeText.style.display = "none";
+    sandaText.style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.body.classList.add("party");
+});
+</script>
+
+</body>
+</html>
